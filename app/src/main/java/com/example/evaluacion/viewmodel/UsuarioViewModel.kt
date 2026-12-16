@@ -14,6 +14,7 @@ import com.example.evaluacion.model.data.remote.LoginRemotoRequest
 import com.example.evaluacion.model.data.remote.RetrofitClient
 import com.example.evaluacion.model.data.remote.SesionApi
 import com.example.evaluacion.model.data.remote.RegistroRemotoRequest
+import com.example.evaluacion.utils.Validaciones
 
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -122,23 +123,23 @@ class UsuarioViewModel(app: Application): AndroidViewModel(app) {
         val estadoActual = _estado.value
 
         val errores = UsuarioErrores(
-            nombre = if (estadoActual.nombre.isBlank())
+            nombre = if (!Validaciones.nombre(estadoActual.nombre))
                 "Campo obligatorio"
             else null,
 
-            correo = if (!estadoActual.correo.contains("@"))
+            correo = if (!Validaciones.correo(estadoActual.correo))
                 "Correo inválido"
             else null,
 
-            clave = if (estadoActual.clave.length < 6)
+            clave = if (!Validaciones.clave(estadoActual.clave))
                 "Debe tener al menos 6 caracteres"
             else null,
 
-            direccion = if (estadoActual.direccion.isBlank())
+            direccion = if (!Validaciones.direccion(estadoActual.direccion))
                 "Campo obligatorio"
             else null,
 
-            terminos = if (!estadoActual.aceptaTerminos)
+            terminos = if (!Validaciones.terminos(estadoActual.aceptaTerminos))
                 "Debes aceptar los terminos y condiciones"
             else null
         )

@@ -8,6 +8,7 @@ import com.example.evaluacion.model.SolicitudError
 import com.example.evaluacion.model.SolicitudUiState
 import com.example.evaluacion.model.data.local.SolicitudEntity
 import com.example.evaluacion.model.data.local.UsuarioDatabase
+import com.example.evaluacion.utils.Validaciones
 
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -76,16 +77,16 @@ class SolicitudViewModel(app: Application) : AndroidViewModel(app) {
 
         val errores = SolicitudError(
 
-            titulo = if (estadoActual.titulo.isBlank())
+            titulo = if (!Validaciones.titulo(estadoActual.titulo))
                 "El título es obligatorio"
             else null,
 
             descripcion =
-                if (estadoActual.descripcion.trim().length < 10)
+                if (!Validaciones.descripcion(estadoActual.descripcion))
                     "Debe ingresar al menos 10 caracteres"
                 else null,
 
-            categoria = if (estadoActual.categoria.isBlank())
+            categoria = if (!Validaciones.categoria(estadoActual.categoria))
                 "Debe seleccionar una categoría"
             else null
         )
